@@ -63,3 +63,87 @@ jobs:
           fi
 
           grep -Fq "Invalid scenario selection." <<< "$output"
+
+  windows-build:
+    runs-on: windows-2025
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile Windows applications
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsPath = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+
+          if (-not $vsPath) {
+            throw "Visual C++ build tools not found."
+          }
+
+          & "$vsPath\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+
+          cl.exe /nologo /std:c++17 /EHsc /W4 /O2 /MT tests/battery_test.cpp fsw/src/battery_logic.cpp /Fe:battery_test.exe
+
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+          cl.exe /nologo /std:c++17 /EHsc /W4 /O2 /MT demo/battery_demo.cpp fsw/src/battery_logic.cpp /Fe:battery_demo.exe
+
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+          dumpbin.exe /dependents battery_demo.exe
+
+      - name: Run Windows battery logic tests
+        run: .\battery_test.exe
+
+      - name: Test Windows simulation scenarios
+        shell: pwsh
+        run: |
+          $names = @(
+            "Normal Operation",
+            "Extended Eclipse",
+            "High Power Consumption"
+          )
+
+          $expected = @(
+            "Step 6 | Eclipse | Battery: 85%",
+            "Step 4 | Eclipse | Battery: 75%",
+            "Step 6 | Eclipse | Battery: 65%"
+          )
+
+          for ($choice = 1; $choice -le 3; $choice++) {
+            $output = ("$choice" | .\battery_demo.exe) -join "`n"
+
+            if ($LASTEXITCODE -ne 0 -or
+                -not $output.Contains("Running: $($names[$choice - 1])") -or
+                -not $output.Contains($expected[$choice - 1]) -or
+                -not $output.Contains("Simulation complete.")) {
+              throw "Scenario $choice failed."
+            }
+
+            Write-Host "Scenario $choice passed."
+          }
+
+      - name: Test invalid Windows scenario selection
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $output = ("4" | .\battery_demo.exe) -join "`n"
+
+          if ($LASTEXITCODE -ne 1 -or
+              -not $output.Contains("Invalid scenario selection.")) {
+            throw "Invalid scenario test failed."
+          }
+
+          exit 0
+
+      - name: Upload Windows standalone demo
+        uses: actions/upload-artifact@v7
+        with:
+          name: battery-demo-windows-x64
+          path: battery_demo.exe
+          if-no-files-found: error
