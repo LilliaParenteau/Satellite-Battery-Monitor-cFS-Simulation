@@ -1,7 +1,16 @@
 #include <iostream>
+#include <limits>
 #include "../fsw/src/battery_logic.h"
 
 using namespace std;
+
+void WaitForExit()
+{
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cout << "\nPress Enter to exit...";
+    cin.get();
+}
 
 int main()
 {
@@ -18,6 +27,7 @@ int main()
     if (!cin || choice < 1 || choice > 3)
     {
         cout << "Invalid scenario selection.\n";
+        WaitForExit();
         return 1;
     }
 
@@ -88,6 +98,7 @@ int main()
     }
 
     cout << "\nSimulation complete.\n";
+    WaitForExit();
 
     return 0;
 }
