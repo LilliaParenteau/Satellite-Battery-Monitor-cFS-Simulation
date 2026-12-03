@@ -4,6 +4,30 @@ A C++17 battery simulation built for NASA's Core Flight System (cFS). The applic
 
 The repository also includes a standalone C++ demo that runs without cFS and automated tests for the shared simulation logic.
 
+## Quick Start
+
+### Windows Standalone Simulation
+
+[Download battery_demo.exe](https://github.com/LilliaParenteau/Satellite-Battery-Monitor-cFS-Simulation/releases/download/v1.0.0/battery_demo.exe)
+
+1. Download the executable on a 64-bit Windows computer.
+2. Open `battery_demo.exe`.
+3. Select a simulation scenario by entering 1, 2, or 3.
+4. Review the simulation results.
+5. Press Enter to exit.
+
+No C++ compiler, WSL, or NASA cFS installation is required for the standalone executable.
+
+The executable is unsigned and may trigger Microsoft Defender SmartScreen. Reviewers can watch the demonstration video or compile from source instead. Follow applicable workplace security policies.
+
+### Application Demonstration
+
+[Download the demonstration video](https://github.com/LilliaParenteau/Satellite-Battery-Monitor-cFS-Simulation/releases/download/v1.0.0/Satellite-Battery-Monitor-Demo.mp4)
+
+The video demonstrates the standalone simulation using the High Power Consumption scenario. No development tools are required to view it.
+
+[View the v1.0.0 release](https://github.com/LilliaParenteau/Satellite-Battery-Monitor-cFS-Simulation/releases/tag/v1.0.0)
+
 ## Project Motivation
 
 Growing up on Florida's Space Coast instilled in me a sense of pride and appreciation for the space industry and the engineering behind it. This project was an opportunity to explore spacecraft software development while applying my experience in C++ programming, simulation, and software testing.
@@ -16,7 +40,9 @@ Growing up on Florida's Space Coast instilled in me a sense of pride and appreci
 - Battery values limited to 0–100%
 - Event logging through cFS Event Services
 - Scenario selection without changing C++ source code
-- Standalone demo, unit tests, and GitHub Actions testing
+- Standalone demo and unit tests
+- Automated Linux and Windows builds and testing
+- Downloadable Windows standalone executable
 
 ## Simulation Scenarios
 
@@ -48,11 +74,11 @@ These are predefined simulation values, not actual spacecraft power measurements
 
 ![Standalone Demo](Screenshots/standalone-demo.png)
 
-## Running the Standalone Demo
+## Building the Standalone Demo from Source
 
 Requires a C++17-compatible compiler such as G++.
 
-From the project directory:
+From the project directory in Linux or WSL:
 
 ```bash
 g++ -std=c++17 \
@@ -65,6 +91,8 @@ g++ -std=c++17 \
 
 The demo prompts you to select Normal Operation, Extended Eclipse, or High Power Consumption. It runs for 40 simulation steps and displays battery levels, phase transitions, and status changes.
 
+Press Enter to exit after reviewing the results.
+
 In VS Code, the same demo can be launched with **Terminal > Run Task > Run Battery Demo**.
 
 ## Running with NASA cFS
@@ -76,7 +104,7 @@ The configuration below is based on the [NASA cFS sample mission](https://github
 ### Setup
 
 1. Install and configure NASA cFS following its repository instructions.
-2. Copy or link the `battery_monitor` project directory into `cFS/apps`.
+2. Copy or link the project directory into `cFS/apps` using the directory name `battery_monitor`.
 3. Add the application to `sample_defs/targets.cmake`:
 
 ```cmake
@@ -138,7 +166,7 @@ The standalone demo uses its own menu rather than the configuration file.
 
 Unit tests for the shared simulation logic are located in `tests/battery_test.cpp`.
 
-Run them in VS Code using **Terminal > Run Task > Test Battery**, or compile and run them directly:
+Run them in VS Code using **Terminal > Run Task > Test Battery**, or compile and run them directly in Linux or WSL:
 
 ```bash
 g++ -std=c++17 -Wall -Wextra -pedantic \
@@ -149,17 +177,21 @@ g++ -std=c++17 -Wall -Wextra -pedantic \
 ./battery_test
 ```
 
-GitHub Actions runs the standalone C++ tests and checks scenario selection and invalid-input handling on pushes and pull requests.
+GitHub Actions compiles the standalone application and runs battery logic tests, scenario checks, and invalid-input tests on both Linux and Windows.
+
+The Windows build also generates a downloadable standalone executable using Microsoft's C++ compiler.
 
 The cFS application and all three scenarios have also been tested locally in WSL. The GitHub Actions workflow does not build the complete NASA cFS environment.
 
 ## Technologies
 
-C++17 · NASA cFS/OSAL · CMake · GCC/G++ · Ubuntu/WSL · VS Code · GitHub Actions
+C++17 · NASA cFS/OSAL · CMake · GCC/G++ · Microsoft Visual C++ · Ubuntu/WSL · VS Code · GitHub Actions
 
 ## Acknowledgments
 
 This project uses NASA's open-source [Core Flight System (cFS)](https://github.com/nasa/cFS) as its flight software framework. The official cFS documentation and sample mission served as references for application integration and configuration.
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for additional third-party information and development revision references.
 
 ## Project Scope and Disclaimer
 
