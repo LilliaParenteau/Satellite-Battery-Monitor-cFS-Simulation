@@ -6,20 +6,6 @@ The repository also includes a standalone C++ demo that runs without cFS and aut
 
 ## Quick Start
 
-### Windows Standalone Simulation
-
-[Download battery_demo.exe](https://github.com/LilliaParenteau/Satellite-Battery-Monitor-cFS-Simulation/releases/download/v1.0.0/battery_demo.exe)
-
-1. Download the executable on a 64-bit Windows computer.
-2. Open `battery_demo.exe`.
-3. Select a simulation scenario by entering 1, 2, or 3.
-4. Review the simulation results.
-5. Press Enter to exit.
-
-No C++ compiler, WSL, or NASA cFS installation is required for the standalone executable.
-
-The executable is unsigned and may trigger Microsoft Defender SmartScreen. Reviewers can watch the demonstration video or compile from source instead. Follow applicable workplace security policies.
-
 ### Application Demonstration
 
 [Download the demonstration video](https://github.com/LilliaParenteau/Satellite-Battery-Monitor-cFS-Simulation/releases/download/v1.0.0/Satellite-Battery-Monitor-Demo.mp4)
@@ -27,6 +13,49 @@ The executable is unsigned and may trigger Microsoft Defender SmartScreen. Revie
 The video demonstrates the standalone simulation using the High Power Consumption scenario. No development tools are required to view it.
 
 [View the v1.0.0 release](https://github.com/LilliaParenteau/Satellite-Battery-Monitor-cFS-Simulation/releases/tag/v1.0.0)
+
+### Run the Standalone Simulation
+
+The standalone simulation requires a C++17-compatible compiler. NASA cFS is not required.
+
+Clone the repository or select **Code > Download ZIP** on GitHub and extract the files.
+
+#### Windows
+
+Requires Visual Studio or Visual Studio Build Tools with the Desktop development with C++ workload installed.
+
+Open the x64 Native Tools Command Prompt for Visual Studio and navigate to the project directory.
+
+```cmd
+cl /nologo /std:c++17 /EHsc /W4 /O2 /MT demo\battery_demo.cpp fsw\src\battery_logic.cpp /Fe:battery_demo.exe
+```
+
+Run the locally compiled application:
+
+```cmd
+battery_demo.exe
+```
+
+#### Linux or WSL
+
+Requires G++ with C++17 support.
+
+From the project directory:
+
+```bash
+g++ -std=c++17 \
+  demo/battery_demo.cpp \
+  fsw/src/battery_logic.cpp \
+  -o battery_demo
+
+./battery_demo
+```
+
+In VS Code running in Linux or WSL, the same demo can be launched using **Terminal > Run Task > Run Battery Demo**.
+
+Select a scenario by entering 1, 2, or 3. The simulation runs for 40 steps and displays battery levels, phase transitions, and status changes.
+
+Press Enter to exit after reviewing the results.
 
 ## Project Motivation
 
@@ -42,7 +71,6 @@ Growing up on Florida's Space Coast instilled in me a sense of pride and appreci
 - Scenario selection without changing C++ source code
 - Standalone demo and unit tests
 - Automated Linux and Windows builds and testing
-- Downloadable Windows standalone executable
 
 ## Simulation Scenarios
 
@@ -73,27 +101,6 @@ These are predefined simulation values, not actual spacecraft power measurements
 **Standalone Demo**
 
 ![Standalone Demo](Screenshots/standalone-demo.png)
-
-## Building the Standalone Demo from Source
-
-Requires a C++17-compatible compiler such as G++.
-
-From the project directory in Linux or WSL:
-
-```bash
-g++ -std=c++17 \
-  demo/battery_demo.cpp \
-  fsw/src/battery_logic.cpp \
-  -o battery_demo
-
-./battery_demo
-```
-
-The demo prompts you to select Normal Operation, Extended Eclipse, or High Power Consumption. It runs for 40 simulation steps and displays battery levels, phase transitions, and status changes.
-
-Press Enter to exit after reviewing the results.
-
-In VS Code, the same demo can be launched with **Terminal > Run Task > Run Battery Demo**.
 
 ## Running with NASA cFS
 
@@ -177,9 +184,15 @@ g++ -std=c++17 -Wall -Wextra -pedantic \
 ./battery_test
 ```
 
-GitHub Actions compiles the standalone application and runs battery logic tests, scenario checks, and invalid-input tests on both Linux and Windows.
+On Windows, use the x64 Native Tools Command Prompt for Visual Studio:
 
-The Windows build also generates a downloadable standalone executable using Microsoft's C++ compiler.
+```cmd
+cl /nologo /std:c++17 /EHsc /W4 /O2 /MT tests\battery_test.cpp fsw\src\battery_logic.cpp /Fe:battery_test.exe
+
+battery_test.exe
+```
+
+GitHub Actions compiles the standalone application and runs battery logic tests, scenario checks, and invalid-input tests on both Linux and Windows.
 
 The cFS application and all three scenarios have also been tested locally in WSL. The GitHub Actions workflow does not build the complete NASA cFS environment.
 

@@ -140,10 +140,3 @@ jobs:
           }
 
           exit 0
-
-      - name: Upload Windows standalone demo
-        uses: actions/upload-artifact@v7
-        with:
-          name: battery-demo-windows-x64
-          path: battery_demo.exe
-          if-no-files-found: error
