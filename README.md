@@ -8,11 +8,11 @@ The repository also includes a standalone C++ demo that runs without cFS and aut
 
 ### Application Demonstration
 
-[Download the demonstration video](https://github.com/LilliaParenteau/Satellite-Battery-Monitor-cFS-Simulation/releases/download/v1.0.0/Satellite-Battery-Monitor-Demo.mp4)
+[Download the demonstration video](https://github.com/LilliaParenteau/Satellite-Battery-Monitor-cFS-Simulation/releases/latest/download/Satellite-Battery-Monitor-Demo.mp4)
 
 The video demonstrates the standalone simulation using the High Power Consumption scenario. No development tools are required to view it.
 
-[View the v1.0.0 release](https://github.com/LilliaParenteau/Satellite-Battery-Monitor-cFS-Simulation/releases/tag/v1.0.0)
+[View the latest release](https://github.com/LilliaParenteau/Satellite-Battery-Monitor-cFS-Simulation/releases/latest)
 
 ### Run the Standalone Simulation
 
